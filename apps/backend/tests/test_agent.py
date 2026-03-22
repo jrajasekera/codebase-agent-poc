@@ -3,6 +3,7 @@ from langchain_core.messages import AIMessage, HumanMessage
 from langchain_core.tools import tool
 
 from app.agent.graph import build_graph
+from app.agent.nodes.answer import _extract_mermaid_artifacts
 
 
 @tool
@@ -84,6 +85,7 @@ async def test_agent_graph_full_flow():
             "evidence": [],
             "iteration": 0,
             "decision": "",
+            "artifacts": [],
             "answer": "",
         }
     )
@@ -134,9 +136,35 @@ async def test_agent_graph_max_iterations():
             "evidence": [],
             "iteration": 0,
             "decision": "",
+            "artifacts": [],
             "answer": "",
         }
     )
 
     assert result["iteration"] >= 3
     assert result["answer"] != ""
+
+
+def test_extract_mermaid_single():
+    text = "Here is the flow:\n```mermaid\nflowchart TD\n    A --> B\n```\nEnd."
+    artifacts = _extract_mermaid_artifacts(text)
+    assert len(artifacts) == 1
+    assert artifacts[0]["type"] == "mermaid"
+    assert artifacts[0]["diagram_type"] == "flowchart"
+    assert "A --> B" in artifacts[0]["mermaid_source"]
+
+
+def test_extract_mermaid_multiple():
+    text = (
+        "```mermaid\nflowchart TD\n    A --> B\n```\n"
+        "And:\n```mermaid\nsequenceDiagram\n    A->>B: Hello\n```"
+    )
+    artifacts = _extract_mermaid_artifacts(text)
+    assert len(artifacts) == 2
+    assert artifacts[0]["diagram_type"] == "flowchart"
+    assert artifacts[1]["diagram_type"] == "sequence"
+
+
+def test_extract_mermaid_none():
+    artifacts = _extract_mermaid_artifacts("No diagrams here.")
+    assert artifacts == []

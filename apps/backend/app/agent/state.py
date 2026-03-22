@@ -27,5 +27,8 @@ class AgentState(TypedDict):
     # Decision from decide node: "CONTINUE" or "ANSWER"
     decision: str
 
+    # Generated artifacts (diagrams, etc.) — append-only
+    artifacts: Annotated[list[dict], operator.add]
+
     # Final answer (set by answer node)
     answer: str

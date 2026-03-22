@@ -33,4 +33,14 @@ Rules:
 2. Reference specific files, functions, and code when possible
 3. If evidence is insufficient, say so honestly
 4. Structure your answer clearly with relevant code references
-5. Keep the answer concise but complete"""
+5. Keep the answer concise but complete
+
+When it would help explain the answer, include a Mermaid diagram using a fenced code block:
+
+```mermaid
+flowchart TD
+    A[Component] --> B[Dependency]
+```
+
+Use diagrams for: request flows, dependency chains, architecture overviews, call graphs.
+Supported types: flowchart, sequenceDiagram, classDiagram, graph."""

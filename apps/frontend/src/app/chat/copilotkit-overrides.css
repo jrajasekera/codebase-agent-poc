@@ -1,0 +1,11 @@
+/* Dark theme overrides for CopilotKit chat UI */
+.copilotKitChat {
+  --copilot-kit-background-color: rgb(3 7 18); /* gray-950 */
+  --copilot-kit-secondary-color: rgb(17 24 39); /* gray-900 */
+  --copilot-kit-separator-color: rgb(31 41 55); /* gray-800 */
+  --copilot-kit-primary-color: rgb(59 130 246); /* blue-500 */
+  --copilot-kit-contrast-color: rgb(243 244 246); /* gray-100 */
+  --copilot-kit-secondary-contrast-color: rgb(156 163 175); /* gray-400 */
+  --copilot-kit-response-button-background-color: rgb(31 41 55); /* gray-800 */
+  --copilot-kit-response-button-color: rgb(209 213 219); /* gray-300 */
+}

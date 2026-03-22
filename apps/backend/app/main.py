@@ -1,8 +1,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.config import settings
 from app.api.routes import chat, health, threads
+from app.config import settings
 
 app = FastAPI(
     title="Codebase Agent API",

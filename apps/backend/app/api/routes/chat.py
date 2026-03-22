@@ -1,8 +1,13 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
+from fastapi.responses import JSONResponse
 
 router = APIRouter()
 
 
 @router.post("/stream")
 async def chat_stream():
-    raise HTTPException(status_code=501, detail="Not implemented")
+    """Deprecated: Use /api/copilotkit endpoint instead (CopilotKit AG-UI protocol)."""
+    return JSONResponse(
+        status_code=410,
+        content={"detail": "Use /api/copilotkit endpoint instead"},
+    )

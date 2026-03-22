@@ -3,9 +3,12 @@ uvicorn[standard]~=0.34
 sse-starlette~=2.2
 httpx~=0.28
 
-langgraph~=0.3
+langgraph~=1.0
 langsmith~=0.3
 langchain-openai~=0.3
+
+copilotkit~=0.1.83
+ag-ui-langgraph~=0.0.28
 
 pydantic~=2.10
 pydantic-settings~=2.7

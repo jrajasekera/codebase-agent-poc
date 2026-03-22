@@ -4,19 +4,21 @@ import { useState } from "react";
 import { useCoAgentStateRender } from "@copilotkit/react-core";
 import { CopilotChat } from "@copilotkit/react-ui";
 import EvidencePanel from "@/components/panels/EvidencePanel";
-import type { EvidenceItem } from "@/lib/types";
+import type { ArtifactItem, EvidenceItem } from "@/lib/types";
 import "./copilotkit-overrides.css";
 
 export default function ChatPage() {
   const [showEvidence, setShowEvidence] = useState(false);
   const [plan, setPlan] = useState("");
   const [evidence, setEvidence] = useState<EvidenceItem[]>([]);
+  const [artifacts, setArtifacts] = useState<ArtifactItem[]>([]);
 
   useCoAgentStateRender({
     name: "codebase_agent",
     render: ({ state }) => {
       if (state?.plan) setPlan(state.plan as string);
       if (state?.evidence) setEvidence(state.evidence as EvidenceItem[]);
+      if (state?.artifacts) setArtifacts(state.artifacts as ArtifactItem[]);
       return null;
     },
   });
@@ -47,7 +49,7 @@ export default function ChatPage() {
         <div
           className={`w-80 flex-shrink-0 border-l border-gray-800 ${showEvidence ? "block" : "hidden"} lg:block`}
         >
-          <EvidencePanel plan={plan} evidence={evidence} />
+          <EvidencePanel plan={plan} evidence={evidence} artifacts={artifacts} />
         </div>
       </div>
     </div>

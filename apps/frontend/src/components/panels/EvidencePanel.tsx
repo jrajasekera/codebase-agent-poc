@@ -1,14 +1,20 @@
 "use client";
 
-import type { EvidenceItem } from "@/lib/types";
+import type { ArtifactItem, EvidenceItem } from "@/lib/types";
+import ArtifactCard from "@/components/artifacts/ArtifactCard";
 import EvidenceCard from "./EvidenceCard";
 
 interface EvidencePanelProps {
   plan: string;
   evidence: EvidenceItem[];
+  artifacts: ArtifactItem[];
 }
 
-export default function EvidencePanel({ plan, evidence }: EvidencePanelProps) {
+export default function EvidencePanel({
+  plan,
+  evidence,
+  artifacts,
+}: EvidencePanelProps) {
   return (
     <div className="flex h-full flex-col bg-gray-950">
       <div className="border-b border-gray-800 px-4 py-3">
@@ -25,6 +31,18 @@ export default function EvidencePanel({ plan, evidence }: EvidencePanelProps) {
             <p className="text-sm text-gray-300 whitespace-pre-wrap">{plan}</p>
           </div>
         )}
+        {artifacts.length > 0 && (
+          <div>
+            <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
+              Diagrams ({artifacts.length})
+            </h3>
+            <div className="space-y-2">
+              {artifacts.map((artifact, i) => (
+                <ArtifactCard key={`artifact-${i}`} artifact={artifact} />
+              ))}
+            </div>
+          </div>
+        )}
         {evidence.length > 0 && (
           <div>
             <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -37,7 +55,7 @@ export default function EvidencePanel({ plan, evidence }: EvidencePanelProps) {
             </div>
           </div>
         )}
-        {!plan && evidence.length === 0 && (
+        {!plan && evidence.length === 0 && artifacts.length === 0 && (
           <div className="flex h-full items-center justify-center">
             <p className="text-center text-sm text-gray-600">
               Evidence will appear here as the agent investigates your question.

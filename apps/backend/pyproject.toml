@@ -4,7 +4,10 @@ version = "0.1.0"
 requires-python = ">=3.12"
 
 [dependency-groups]
-dev = ["pyright>=1.1"]
+dev = [
+    "pyright>=1.1",
+    "pytest-asyncio~=0.24",
+]
 
 [tool.ruff]
 target-version = "py312"

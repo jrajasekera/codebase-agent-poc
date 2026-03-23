@@ -185,6 +185,10 @@ div:has(> button:has(img[alt="Inspector logo"])) {
   30% { transform: translateY(-3px); opacity: 1; }
 }
 
+.thinking-dot-1 { animation: thinkDot 1.2s ease-in-out infinite; }
+.thinking-dot-2 { animation: thinkDot 1.2s ease-in-out 0.2s infinite; }
+.thinking-dot-3 { animation: thinkDot 1.2s ease-in-out 0.4s infinite; }
+
 /* ============================================
    Evidence panel animations
    ============================================ */

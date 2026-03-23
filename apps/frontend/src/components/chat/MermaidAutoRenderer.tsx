@@ -64,16 +64,33 @@ export default function MermaidAutoRenderer() {
       }
     };
 
+    // Also hide CopilotKit dev inspector button (CSS :has() is unreliable here)
+    const hideInspector = () => {
+      document
+        .querySelectorAll<HTMLElement>('img[alt="Inspector logo"]')
+        .forEach((img) => {
+          const btn = img.closest("button");
+          if (btn) btn.style.display = "none";
+        });
+    };
+
     const observer = new MutationObserver(() => {
-      // Debounce — wait for DOM to settle
       setTimeout(renderBlocks, 100);
+      hideInspector();
     });
 
     observer.observe(document.body, { childList: true, subtree: true });
     renderBlocks();
+    hideInspector();
 
     return () => observer.disconnect();
   }, []);
 
-  return null;
+  return (
+    <style
+      dangerouslySetInnerHTML={{
+        __html: `cpk-web-inspector { display: none !important; }`,
+      }}
+    />
+  );
 }

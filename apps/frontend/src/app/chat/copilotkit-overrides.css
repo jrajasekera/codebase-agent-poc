@@ -1,30 +1,115 @@
-/* Dark theme overrides for CopilotKit chat UI */
+/* ============================================
+   Dark theme + polish overrides for CopilotKit
+   ============================================ */
+
+/* --- Theme tokens --- */
 .copilotKitChat {
-  --copilot-kit-background-color: rgb(3 7 18); /* gray-950 */
-  --copilot-kit-secondary-color: rgb(17 24 39); /* gray-900 */
-  --copilot-kit-separator-color: rgb(31 41 55); /* gray-800 */
-  --copilot-kit-primary-color: rgb(59 130 246); /* blue-500 */
-  --copilot-kit-contrast-color: rgb(243 244 246); /* gray-100 */
-  --copilot-kit-secondary-contrast-color: rgb(156 163 175); /* gray-400 */
-  --copilot-kit-response-button-background-color: rgb(31 41 55); /* gray-800 */
-  --copilot-kit-response-button-color: rgb(209 213 219); /* gray-300 */
+  --copilot-kit-background-color: rgb(3 7 18);
+  --copilot-kit-secondary-color: rgb(10 15 30);
+  --copilot-kit-separator-color: rgb(31 41 55);
+  --copilot-kit-primary-color: rgb(59 130 246);
+  --copilot-kit-contrast-color: rgb(229 231 235);
+  --copilot-kit-secondary-contrast-color: rgb(156 163 175);
+  --copilot-kit-response-button-background-color: rgb(31 41 55);
+  --copilot-kit-response-button-color: rgb(209 213 219);
 }
 
-/* Evidence panel animations */
+/* --- Hide CopilotKit chrome that clutters the UI --- */
+
+/* Hide action buttons (regenerate, copy, thumbs) on all messages */
+button[title="Regenerate response"],
+button[title="Copy to clipboard"],
+button[title="Thumbs up"],
+button[title="Thumbs down"] {
+  display: none !important;
+}
+
+/* Hide "Powered by CopilotKit" footer */
+.copilotKitChat footer,
+.copilotKitChat [class*="powered"],
+.copilotKitChat [class*="Powered"] {
+  display: none !important;
+}
+
+/* Hide the CopilotKit dev inspector widget */
+button:has(img[alt="Inspector logo"]),
+button:has(> [class*="devConsole"]),
+div:has(> button:has(img[alt="Inspector logo"])) {
+  display: none !important;
+}
+
+/* --- Input area polish --- */
+.copilotKitChat textarea,
+.copilotKitChat [class*="inputContainer"] textarea {
+  border-radius: 16px !important;
+  border: 1px solid rgb(55 65 81) !important;
+  background: rgb(17 24 39) !important;
+  padding: 14px 20px !important;
+  font-size: 14px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.copilotKitChat textarea:focus {
+  border-color: rgb(59 130 246 / 0.5) !important;
+  box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1) !important;
+  outline: none !important;
+}
+
+/* --- Message styling --- */
+.copilotKitChat [class*="messagesContainer"] {
+  padding: 24px 20px !important;
+}
+
+/* User messages — subtle blue accent */
+.copilotKitChat [class*="userMessage"] {
+  border-radius: 16px 16px 4px 16px !important;
+}
+
+/* --- Smooth scrolling --- */
+.copilotKitChat [class*="messagesContainer"],
+.copilotKitChat [class*="Messages"] {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   Evidence panel animations
+   ============================================ */
+
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes slideIn {
-  from { opacity: 0; transform: translateX(-8px); }
-  to { opacity: 1; transform: translateX(0); }
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 0.7;
+  }
 }
 
 .animate-fadeIn {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeIn 0.35s ease-out;
 }
 
 .animate-slideIn {
-  animation: slideIn 0.25s ease-out;
+  animation: slideIn 0.3s ease-out;
 }

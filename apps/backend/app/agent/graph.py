@@ -15,17 +15,24 @@ from app.tools.mcp_rag_client import get_default_tools
 
 
 def _get_langfuse_handler():
-    """Create a Langfuse callback handler if credentials are configured."""
+    """Create a Langfuse callback handler if credentials are configured.
+
+    The Langfuse SDK reads LANGFUSE_SECRET_KEY, LANGFUSE_PUBLIC_KEY, and
+    LANGFUSE_BASE_URL from environment variables automatically.
+    """
     if not settings.langfuse_secret_key or not settings.langfuse_public_key:
         return None
     try:
-        from langfuse.langchain import CallbackHandler  # type: ignore[import-untyped]
+        import os
 
-        return CallbackHandler(
-            secret_key=settings.langfuse_secret_key,
-            public_key=settings.langfuse_public_key,
-            host=settings.langfuse_base_url,
-        )
+        # Ensure env vars are set for the Langfuse SDK
+        os.environ.setdefault("LANGFUSE_SECRET_KEY", settings.langfuse_secret_key)
+        os.environ.setdefault("LANGFUSE_PUBLIC_KEY", settings.langfuse_public_key)
+        os.environ.setdefault("LANGFUSE_BASE_URL", settings.langfuse_base_url)
+
+        from langfuse.langchain import CallbackHandler
+
+        return CallbackHandler()
     except Exception:
         return None
 

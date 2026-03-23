@@ -8,7 +8,7 @@ export default function CopilotProvider({
   children: React.ReactNode;
 }) {
   return (
-    <CopilotKit runtimeUrl="/api/copilotkit" agent="codebase_agent">
+    <CopilotKit runtimeUrl="/api/copilotkit" agent="codebase_agent" showDevConsole={false}>
       {children}
     </CopilotKit>
   );

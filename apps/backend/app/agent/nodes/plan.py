@@ -28,7 +28,6 @@ def make_plan_node(model):
         return {
             "question": question,
             "plan": response.content,
-            "messages": [response],
             "iteration": 0,
         }
 

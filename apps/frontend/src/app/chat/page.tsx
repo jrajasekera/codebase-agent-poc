@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useCoAgentStateRender } from "@copilotkit/react-core";
 import { CopilotChat } from "@copilotkit/react-ui";
 import EvidencePanel from "@/components/panels/EvidencePanel";
+import MermaidAutoRenderer from "@/components/chat/MermaidAutoRenderer";
 import type { ArtifactItem, EvidenceItem } from "@/lib/types";
 import "./copilotkit-overrides.css";
 
@@ -24,6 +25,8 @@ export default function ChatPage() {
   });
 
   return (
+    <>
+    <MermaidAutoRenderer />
     <div className="flex h-screen flex-col">
       <header className="flex items-center justify-between border-b border-gray-800 px-6 py-3">
         <h1 className="text-lg font-semibold text-white">Codebase Agent</h1>
@@ -53,5 +56,6 @@ export default function ChatPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

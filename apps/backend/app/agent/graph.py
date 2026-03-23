@@ -37,6 +37,38 @@ def _get_langfuse_handler():
         return None
 
 
+def _get_google_access_token() -> str:
+    """Generate an access token from Google Application Default Credentials.
+
+    Requires `gcloud auth application-default login` or a service account
+    key file pointed to by GOOGLE_APPLICATION_CREDENTIALS.
+    """
+    from google.auth import default as google_auth_default  # type: ignore[import-untyped]
+    from google.auth.transport.requests import (  # type: ignore[import-untyped]
+        Request as GoogleAuthRequest,
+    )
+
+    credentials, _ = google_auth_default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+    credentials.refresh(GoogleAuthRequest())
+    return credentials.token
+
+
+def _build_model(callbacks: list | None = None) -> ChatOpenAI:
+    """Build a ChatOpenAI model based on the configured LLM_PROVIDER."""
+    api_key = settings.openai_api_key
+
+    if settings.llm_provider == "google":
+        api_key = _get_google_access_token()
+        print("[llm] Using Google Cloud auth (ADC token)", flush=True)
+
+    return ChatOpenAI(
+        model=settings.openai_model,
+        api_key=SecretStr(api_key) if api_key else None,
+        base_url=settings.openai_base_url,
+        callbacks=callbacks or None,
+    )
+
+
 def build_graph(model=None, tools=None):
     """Build and compile the codebase investigation agent graph.
 
@@ -52,12 +84,7 @@ def build_graph(model=None, tools=None):
             callbacks.append(langfuse_handler)
             print("[langfuse] Tracing enabled", flush=True)
 
-        model = ChatOpenAI(
-            model=settings.openai_model,
-            api_key=SecretStr(settings.openai_api_key),
-            base_url=settings.openai_base_url,
-            callbacks=callbacks or None,
-        )
+        model = _build_model(callbacks=callbacks)
     if tools is None:
         tools = get_default_tools()
 

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
 
     rag_api_base_url: str = "http://host.docker.internal:9000"
 
+    llm_provider: str = "openai"  # "openai", "google", or any OpenAI-compatible
     openai_api_key: str = ""
     openai_base_url: str | None = None
     openai_model: str = "gpt-4.1"

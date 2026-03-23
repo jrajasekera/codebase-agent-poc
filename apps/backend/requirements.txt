@@ -11,6 +11,7 @@ copilotkit~=0.1.83
 ag-ui-langgraph~=0.0.28
 
 langfuse>=2.0
+google-auth>=2.0
 
 pydantic~=2.10
 pydantic-settings~=2.7

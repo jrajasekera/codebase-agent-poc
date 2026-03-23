@@ -5,6 +5,7 @@ import { useCoAgentStateRender } from "@copilotkit/react-core";
 import { CopilotChat } from "@copilotkit/react-ui";
 import EvidencePanel from "@/components/panels/EvidencePanel";
 import MermaidAutoRenderer from "@/components/chat/MermaidAutoRenderer";
+import SmoothMessage from "@/components/chat/SmoothMessage";
 import type { ArtifactItem, EvidenceItem } from "@/lib/types";
 import "./copilotkit-overrides.css";
 
@@ -89,6 +90,7 @@ export default function ChatPage() {
                   "Ask me anything about the codebase. I'll investigate using search and file retrieval tools to find evidence-backed answers.",
                 placeholder: "Ask a question about the codebase...",
               }}
+              AssistantMessage={SmoothMessage}
             />
           </div>
 

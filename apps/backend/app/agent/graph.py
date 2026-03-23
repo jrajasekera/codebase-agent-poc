@@ -11,7 +11,7 @@ from app.agent.nodes.investigate import has_tool_calls, make_investigate_node
 from app.agent.nodes.plan import make_plan_node
 from app.agent.state import AgentState
 from app.config import settings
-from app.tools.mcp_rag_client import get_default_tools
+from app.tools import get_tools
 
 
 def _get_langfuse_handler():
@@ -86,7 +86,7 @@ def build_graph(model=None, tools=None):
 
         model = _build_model(callbacks=callbacks)
     if tools is None:
-        tools = get_default_tools()
+        tools = get_tools()
 
     builder = StateGraph(AgentState)
 

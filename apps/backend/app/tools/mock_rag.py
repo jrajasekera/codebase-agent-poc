@@ -84,6 +84,6 @@ def get_symbol_references(symbol_name: str) -> str:
         return f"References unavailable: {exc}"
 
 
-def get_default_tools() -> list:
-    """Return the default set of RAG tools."""
+def get_tools() -> list:
+    """Return the mock RAG tool set."""
     return [semantic_search, get_file, get_symbol, get_symbol_references]

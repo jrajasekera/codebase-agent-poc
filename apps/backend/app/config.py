@@ -9,6 +9,7 @@ class Settings(BaseSettings):
     database_url: str = "postgresql+psycopg://app:change-me@postgres:5432/codebase_agent"
     cors_allow_origins: str = "http://localhost:3000"
 
+    rag_provider: str = "mock"
     rag_api_base_url: str = "http://host.docker.internal:9000"
 
     llm_provider: str = "openai"  # "openai", "google", or any OpenAI-compatible

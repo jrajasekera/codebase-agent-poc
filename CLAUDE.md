@@ -99,6 +99,9 @@ The Next.js API route proxies to the backend. `BACKEND_INTERNAL_URL=http://backe
 ### OpenRouter / custom LLM provider support
 Set `OPENAI_BASE_URL` to any OpenAI-compatible endpoint. The backend passes it to `ChatOpenAI(base_url=...)`.
 
+### RAG tool provider
+RAG tools are loaded via `apps/backend/app/tools/__init__.py`, which reads `RAG_PROVIDER` from config. Set `RAG_PROVIDER=mock` (default) to use the built-in mock-rag HTTP tools. To add a new provider, create a module in `app/tools/` with a `get_tools()` function returning LangChain `@tool` functions, then add a branch in the dispatcher.
+
 ### Mock RAG data
 `apps/mock-rag/data.py` contains a fictional "ShopFast" e-commerce codebase with 11 files, 14 symbols, and reference maps across 5 microservices (auth, gateway, products, orders, payments). Keyword search, not semantic.
 

@@ -34,7 +34,8 @@ Use these entry points to avoid wandering:
 - Agent graph assembly: `apps/backend/app/agent/graph.py`
 - Agent nodes: `apps/backend/app/agent/nodes/`
 - Agent state schema: `apps/backend/app/agent/state.py`
-- RAG tool client: `apps/backend/app/tools/mcp_rag_client.py`
+- RAG tool dispatcher: `apps/backend/app/tools/__init__.py`
+- Mock RAG tools: `apps/backend/app/tools/mock_rag.py`
 - API routes: `apps/backend/app/api/routes/`
 - Persistence models and repositories: `apps/backend/app/db/`
 - Mock codebase and search data: `apps/mock-rag/data.py`
@@ -184,6 +185,7 @@ Backend settings are defined in `apps/backend/app/config.py`. Common variables:
 
 - `DATABASE_URL`
 - `CORS_ALLOW_ORIGINS`
+- `RAG_PROVIDER` (which tool set to load: `mock`, or a future real provider)
 - `RAG_API_BASE_URL`
 - `LLM_PROVIDER`
 - `OPENAI_API_KEY`

@@ -15,6 +15,7 @@ export default function ChatPage() {
   const [evidence, setEvidence] = useState<EvidenceItem[]>([]);
   const [artifacts, setArtifacts] = useState<ArtifactItem[]>([]);
   const [isActive, setIsActive] = useState(false);
+  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useCoAgentStateRender({
     name: "codebase_agent",
@@ -22,22 +23,19 @@ export default function ChatPage() {
       if (state?.plan) setPlan(state.plan as string);
       if (state?.evidence) setEvidence(state.evidence as EvidenceItem[]);
       if (state?.artifacts) setArtifacts(state.artifacts as ArtifactItem[]);
+
+      setIsActive(true);
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = setTimeout(() => setIsActive(false), 3000);
+
       return null;
     },
   });
 
-  // Track agent activity by polling for CopilotKit's Stop button.
-  // This is the most reliable signal — it's visible for the entire
-  // duration the agent is working, including tool execution gaps.
   useEffect(() => {
-    const check = () => {
-      const hasStop = !!document.querySelector(
-        'button[class*="stop" i], button[class*="Stop"]'
-      );
-      setIsActive(hasStop);
+    return () => {
+      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
     };
-    const id = setInterval(check, 300);
-    return () => clearInterval(id);
   }, []);
 
   return (
@@ -83,7 +81,7 @@ export default function ChatPage() {
         {/* Main content */}
         <div className="flex flex-1 overflow-hidden">
           {/* Chat area */}
-          <div className="relative flex-1 min-w-0">
+          <div className="flex-1 min-w-0">
             <CopilotChat
               className="h-full copilotKitChat"
               labels={{
@@ -94,21 +92,6 @@ export default function ChatPage() {
               }}
               AssistantMessage={SmoothMessage}
             />
-            {/* Thinking bar — visible during tool execution gaps */}
-            {isActive && (
-              <div className="pointer-events-none absolute bottom-16 left-0 right-0 flex justify-center animate-fadeIn">
-                <div className="pointer-events-auto flex items-center gap-2 rounded-full border border-blue-900/40 bg-gray-950/90 px-4 py-2 shadow-lg backdrop-blur-sm">
-                  <div className="flex gap-1">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400 thinking-dot-1" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400 thinking-dot-2" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400 thinking-dot-3" />
-                  </div>
-                  <span className="text-xs text-gray-400">
-                    Investigating codebase...
-                  </span>
-                </div>
-              </div>
-            )}
           </div>
 
           {/* Evidence sidebar */}

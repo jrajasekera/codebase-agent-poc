@@ -118,6 +118,9 @@ div:has(> button:has(img[alt="Inspector logo"])) {
   background: transparent !important;
   color: rgb(209 213 219) !important;
   font-size: 13px !important;
+  font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  line-height: 1.6 !important;
+  font-variant-ligatures: none !important;
 }
 
 /* Inline code */
@@ -126,7 +129,8 @@ div:has(> button:has(img[alt="Inspector logo"])) {
   color: rgb(167 139 250) !important;
   padding: 1px 5px !important;
   border-radius: 4px !important;
-  font-size: 0.9em !important;
+  font-size: 0.85em !important;
+  font-family: var(--font-mono), 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
 }
 
 /* Headings */

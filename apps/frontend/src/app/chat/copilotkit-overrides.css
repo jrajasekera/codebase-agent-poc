@@ -24,11 +24,13 @@ button[title="Thumbs down"] {
   display: none !important;
 }
 
-/* Hide "Powered by CopilotKit" footer */
-.copilotKitChat footer,
-.copilotKitChat [class*="powered"],
-.copilotKitChat [class*="Powered"] {
+/* Hide "Powered by CopilotKit" text only — NOT the input container */
+.copilotKitChat .poweredByContainer > :not(.copilotKitInput) {
   display: none !important;
+}
+/* Remove bottom padding that held the "Powered by" text */
+.copilotKitChat .poweredByContainer {
+  padding-bottom: 8px !important;
 }
 
 /* Hide the CopilotKit dev inspector widget */

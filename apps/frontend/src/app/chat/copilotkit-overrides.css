@@ -74,6 +74,105 @@ div:has(> button:has(img[alt="Inspector logo"])) {
 }
 
 /* ============================================
+   FlowToken / AnimatedMarkdown dark theme fixes
+   ============================================ */
+
+/* Tables */
+.copilotKitChat table {
+  border-collapse: collapse !important;
+  width: 100% !important;
+  font-size: 13px !important;
+}
+
+.copilotKitChat th {
+  background: rgb(17 24 39) !important;
+  color: rgb(209 213 219) !important;
+  border: 1px solid rgb(55 65 81) !important;
+  padding: 6px 10px !important;
+  text-align: left !important;
+  font-weight: 600 !important;
+}
+
+.copilotKitChat td {
+  background: transparent !important;
+  color: rgb(209 213 219) !important;
+  border: 1px solid rgb(55 65 81 / 0.5) !important;
+  padding: 6px 10px !important;
+}
+
+.copilotKitChat tr:hover td {
+  background: rgb(17 24 39 / 0.5) !important;
+}
+
+/* Code blocks */
+.copilotKitChat pre {
+  background: rgb(17 24 39) !important;
+  border: 1px solid rgb(55 65 81 / 0.5) !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  overflow-x: auto !important;
+  margin: 8px 0 !important;
+}
+
+.copilotKitChat pre code {
+  background: transparent !important;
+  color: rgb(209 213 219) !important;
+  font-size: 13px !important;
+}
+
+/* Inline code */
+.copilotKitChat :not(pre) > code {
+  background: rgb(31 41 55) !important;
+  color: rgb(167 139 250) !important;
+  padding: 1px 5px !important;
+  border-radius: 4px !important;
+  font-size: 0.9em !important;
+}
+
+/* Headings */
+.copilotKitChat h2 {
+  color: rgb(243 244 246) !important;
+  font-size: 1.15em !important;
+  margin-top: 20px !important;
+  margin-bottom: 8px !important;
+}
+
+.copilotKitChat h3 {
+  color: rgb(229 231 235) !important;
+  font-size: 1em !important;
+  margin-top: 16px !important;
+  margin-bottom: 6px !important;
+}
+
+/* Lists */
+.copilotKitChat ul, .copilotKitChat ol {
+  padding-left: 20px !important;
+  margin: 6px 0 !important;
+}
+
+.copilotKitChat li {
+  color: rgb(209 213 219) !important;
+  margin-bottom: 4px !important;
+}
+
+/* Paragraphs */
+.copilotKitChat p {
+  color: rgb(209 213 219) !important;
+  line-height: 1.6 !important;
+  margin: 4px 0 !important;
+}
+
+/* Strong/bold */
+.copilotKitChat strong {
+  color: rgb(243 244 246) !important;
+}
+
+/* Links */
+.copilotKitChat a {
+  color: rgb(96 165 250) !important;
+}
+
+/* ============================================
    Evidence panel animations
    ============================================ */
 

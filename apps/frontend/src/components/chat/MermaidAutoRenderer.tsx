@@ -51,7 +51,16 @@ export default function MermaidAutoRenderer() {
             const wrapper = document.createElement("div");
             wrapper.className =
               "overflow-auto rounded bg-gray-900 p-3 my-2 [&_svg]:max-w-full";
+            wrapper.style.opacity = "0";
+            wrapper.style.transform = "translateY(4px)";
+            wrapper.style.transition = "opacity 0.4s ease-out, transform 0.4s ease-out";
             wrapper.innerHTML = svg;
+
+            // Trigger fade-in after insert
+            requestAnimationFrame(() => {
+              wrapper.style.opacity = "1";
+              wrapper.style.transform = "translateY(0)";
+            });
 
             const pre = block.closest("pre") || block.parentElement;
             pre?.replaceWith(wrapper);

@@ -15,7 +15,6 @@ export default function ChatPage() {
   const [evidence, setEvidence] = useState<EvidenceItem[]>([]);
   const [artifacts, setArtifacts] = useState<ArtifactItem[]>([]);
   const [isActive, setIsActive] = useState(false);
-  const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useCoAgentStateRender({
     name: "codebase_agent",
@@ -23,19 +22,22 @@ export default function ChatPage() {
       if (state?.plan) setPlan(state.plan as string);
       if (state?.evidence) setEvidence(state.evidence as EvidenceItem[]);
       if (state?.artifacts) setArtifacts(state.artifacts as ArtifactItem[]);
-
-      setIsActive(true);
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      idleTimerRef.current = setTimeout(() => setIsActive(false), 3000);
-
       return null;
     },
   });
 
+  // Track agent activity by polling for CopilotKit's Stop button.
+  // This is the most reliable signal — it's visible for the entire
+  // duration the agent is working, including tool execution gaps.
   useEffect(() => {
-    return () => {
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
+    const check = () => {
+      const hasStop = !!document.querySelector(
+        'button[class*="stop" i], button[class*="Stop"]'
+      );
+      setIsActive(hasStop);
     };
+    const id = setInterval(check, 300);
+    return () => clearInterval(id);
   }, []);
 
   return (

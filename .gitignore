@@ -30,3 +30,4 @@ postgres_data/
 .playwright-mcp/
 .serena
 .firecrawl
+docs/real_RAG_API_details

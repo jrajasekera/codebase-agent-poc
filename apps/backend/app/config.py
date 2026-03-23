@@ -12,6 +12,7 @@ class Settings(BaseSettings):
     rag_api_base_url: str = "http://host.docker.internal:9000"
 
     openai_api_key: str = ""
+    openai_base_url: str | None = None
     openai_model: str = "gpt-4.1"
 
     langsmith_tracing: bool = True

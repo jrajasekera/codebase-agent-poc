@@ -33,6 +33,7 @@ services:
       RAG_API_BASE_URL: ${RAG_API_BASE_URL:-http://mock-rag:9000}
 
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1}
 
       LANGSMITH_TRACING: ${LANGSMITH_TRACING:-true}

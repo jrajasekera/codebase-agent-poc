@@ -45,6 +45,9 @@ def make_answer_node(model):
     """Create the answer node with the given model."""
 
     async def answer_node(state: AgentState) -> dict:
+        n_ev = len(state.get("evidence", []))
+        n_art = len(state.get("artifacts", []))
+        print(f"[answer] evidence={n_ev} artifacts={n_art}", flush=True)
         evidence_text = "\n\n".join(
             f"### {e['tool']}({e['args']})\n```\n{e['result'][:3000]}\n```"
             for e in state.get("evidence", [])
@@ -58,7 +61,7 @@ def make_answer_node(model):
                         f"## Evidence Gathered\n{evidence_text or 'No evidence was gathered.'}"
                     )
                 ),
-                ("human", state["question"]),
+                ("human", state.get("question", "")),
             ]
         )
 

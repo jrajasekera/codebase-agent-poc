@@ -14,6 +14,22 @@ from app.config import settings
 from app.tools.mcp_rag_client import get_default_tools
 
 
+def _get_langfuse_handler():
+    """Create a Langfuse callback handler if credentials are configured."""
+    if not settings.langfuse_secret_key or not settings.langfuse_public_key:
+        return None
+    try:
+        from langfuse.langchain import CallbackHandler  # type: ignore[import-untyped]
+
+        return CallbackHandler(
+            secret_key=settings.langfuse_secret_key,
+            public_key=settings.langfuse_public_key,
+            host=settings.langfuse_base_url,
+        )
+    except Exception:
+        return None
+
+
 def build_graph(model=None, tools=None):
     """Build and compile the codebase investigation agent graph.
 
@@ -23,10 +39,17 @@ def build_graph(model=None, tools=None):
         decide → [CONTINUE → investigate] or [ANSWER → answer → END]
     """
     if model is None:
+        callbacks = []
+        langfuse_handler = _get_langfuse_handler()
+        if langfuse_handler:
+            callbacks.append(langfuse_handler)
+            print("[langfuse] Tracing enabled", flush=True)
+
         model = ChatOpenAI(
             model=settings.openai_model,
             api_key=SecretStr(settings.openai_api_key),
             base_url=settings.openai_base_url,
+            callbacks=callbacks or None,
         )
     if tools is None:
         tools = get_default_tools()

@@ -15,7 +15,11 @@ class Settings(BaseSettings):
     openai_base_url: str | None = None
     openai_model: str = "gpt-4.1"
 
-    langsmith_tracing: bool = True
+    langfuse_secret_key: str = ""
+    langfuse_public_key: str = ""
+    langfuse_base_url: str = "https://us.cloud.langfuse.com"
+
+    langsmith_tracing: bool = False
     langsmith_api_key: str = ""
     langsmith_project: str = "codebase-agent-poc"
 
